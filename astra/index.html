@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterburn | Air Combat</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/hornet.glb" as="fetch" crossorigin>
+<link rel="preload" href="/sky.hdr" as="fetch" crossorigin>
+<link rel="preload" href="/airport.glb" as="fetch" crossorigin>
+<script src="/ammo.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body>
+<canvas id="view"></canvas>
+<main id="menu">
+<header><svg width="46" height="30" viewBox="0 0 46 30" fill="currentColor"><path d="M0 3h18l5 7 5-7h18L23 29 12 16h8l3 4L34 8h-4l-7 8-7-8H4zM6 10h9l4 4h-9z"/></svg>AFTERBURN <span>AIR COMBAT</span><small><i></i> <b id="status">LOADING FLIGHT DECK</b></small></header>
+<section id="home">
+<div class="eyebrow">PACIFIC THEATER &nbsp; / &nbsp; 01</div>
+<h1>AFTER<span>BURN</span></h1>
+<div class="settings">
+<label>Aircraft<select hidden id="jet"><option value="F/A-18">F/A-18 Hornet</option></select><strong>F/A-18 Hornet</strong></label>
+<label hidden>Mission<select id="mode"><option>Free flight</option><option>Solo dogfight</option><option>Multiplayer</option></select></label>
+<nav id="missions"><button>Free flight</button><button>Solo vs AI</button><button>Multiplayer</button></nav>
+<p id="brief"></p><label hidden id="roomLabel">Room code<input id="room" maxlength="8" placeholder="Auto"></label>
+<label id="warmLabel">Engines running at spawn<input type="checkbox" id="warm"></label></div>
+<div class="actions"><button id="play" disabled>PLAY <span>❯</span></button><button id="controls">CONTROLS</button></div>
+<p id="devices">Desktop · WebGL 2 · Keyboard + mouse &nbsp; <a href="/CREDITS.md" target="_blank" rel="noopener">Credits</a></p>
+</section>
+<section hidden id="panel"><div class="eyebrow">AFTERBURN &nbsp; / &nbsp; 01</div><h2 id="title"></h2><div id="info"></div><div class="actions"><button id="again" hidden>PLAY AGAIN</button><button id="resume">RESUME</button><button id="back">BACK</button></div></section>
+<footer><span>01 &nbsp; ━━━ &nbsp; <b id="name">HORNET</b></span><span>21° 18′ N &nbsp; 157° 51′ W</span></footer>
+</main>
+<div id="hud" hidden>
+<button id="radar" hidden><b>M · MAP / 10 KM</b><canvas id="scope" width="384" height="384"></canvas><small id="track"></small></button>
+<aside id="mapView" hidden><button id="closeMap">M · CLOSE MAP ×</button><b>PACIFIC THEATER &nbsp; / &nbsp; 120 KM &nbsp; / &nbsp; NORTH UP</b><canvas id="chart" width="1080" height="1080"></canvas><span id="readout"></span><small>10 KM GRID · AMBER RUNWAY · RED CONTACT · FLIGHT LIVE</small></aside>
+<section id="startup" hidden></section><div id="mission"></div><div id="health"></div><div id="target"></div><div id="reticle"></div><div id="telemetry"></div><div id="alert"></div><div id="hint">ESC &nbsp; MENU</div>
+</div>
+<script type="module" src="game.js"></script></body></html>

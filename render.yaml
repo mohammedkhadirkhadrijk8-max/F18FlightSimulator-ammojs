@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: afterburn-astra
+    runtime: node
+    plan: free
+    region: singapore
+    branch: afterburn-release
+    buildCommand: npm ci --prefix astra --omit=dev --ignore-scripts
+    startCommand: node astra/server.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "24"
